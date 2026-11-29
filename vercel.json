@@ -1,4 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "fastapi"
+  "framework": "fastapi",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{**/tests/**,**/__tests__/**,**/test_*.py,**/*.test.py,**/fixtures/**,**/testdata/**}"
+    }
+  }
 }
