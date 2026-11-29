@@ -3,7 +3,8 @@
   "framework": "fastapi",
   "functions": {
     "app.py": {
-      "excludeFiles": "{**/tests/**,**/__tests__/**,**/test_*.py,**/*.test.py,**/fixtures/**,**/testdata/**}"
+      "excludeFiles": "{**/tests/**,**/__tests__/**,**/test_*.py,**/*.test.py,**/fixtures/**,**/testdata/**}",
+      "maxDuration": 300
     }
   }
 }

@@ -26,7 +26,10 @@ def _remove_download_job(path: str) -> None:
             print(f"Could not remove temporary download directory {job_dir}: {error}")
 
 
-def download_youtube_audio(url: str) -> str:
+def download_youtube_audio(
+    url: str,
+    max_duration_seconds: int | None = None,
+) -> str:
     """
     Download YouTube audio and convert it to WAV.
     Returns the WAV file path.
@@ -55,6 +58,22 @@ def download_youtube_audio(url: str) -> str:
             }
         ],
     }
+
+    if max_duration_seconds is not None:
+        def duration_filter(info: dict, incomplete: bool) -> str | None:
+            duration = info.get("duration")
+            if (
+                not incomplete
+                and duration is not None
+                and duration > max_duration_seconds
+            ):
+                return (
+                    "Video exceeds the maximum duration of "
+                    f"{max_duration_seconds // 60} minutes."
+                )
+            return None
+
+        ydl_opts["match_filter"] = duration_filter
 
     print(f"\nDownloading:\n{url}\n")
 
@@ -125,7 +144,10 @@ def chunk_audio(wav_path: str, chunk_minutes: int = 10) -> list[str]:
     return chunks
 
 
-def process_input(source: str) -> list[str]:
+def process_input(
+    source: str,
+    max_duration_seconds: int | None = None,
+) -> list[str]:
     """
     Accepts either:
     - YouTube URL
@@ -138,7 +160,7 @@ def process_input(source: str) -> list[str]:
 
         print("\nDetected YouTube URL")
 
-        wav_path = download_youtube_audio(source)
+        wav_path = download_youtube_audio(source, max_duration_seconds)
 
     else:
 
