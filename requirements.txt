@@ -33,6 +33,7 @@ tiktoken>=0.11.0
 
 # ---------- Streamlit ----------
 streamlit>=1.57.0
+fastapi>=0.117.1
 streamlit-extras>=0.7.8
 watchdog>=6.0.0
 
