@@ -26,6 +26,11 @@ def _remove_download_job(path: str) -> None:
             print(f"Could not remove temporary download directory {job_dir}: {error}")
 
 
+def _is_youtube_bot_challenge(error: Exception) -> bool:
+    message = str(error).casefold().replace("’", "'")
+    return "sign in to confirm" in message and "not a bot" in message
+
+
 def download_youtube_audio(
     url: str,
     max_duration_seconds: int | None = None,
@@ -91,9 +96,16 @@ def download_youtube_audio(
             return wav_file
 
     except Exception as e:
+        _remove_download_job(os.path.join(job_dir, "download.wav"))
+        if _is_youtube_bot_challenge(e):
+            raise RuntimeError(
+                "YouTube blocked this server from downloading the video. "
+                "This app does not accept browser cookies. Try a video that "
+                "allows server access, or use run_app.bat with media you are "
+                "authorized to use."
+            ) from None
         print("\nYT-DLP ERROR:")
         print(e)
-        _remove_download_job(os.path.join(job_dir, "download.wav"))
         raise
 
 
