@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+vector_db/
+downloades/
+*.wav
+*.mp4
+*.mp3
+*.m4a
+*.webm
+*.DS_Store
