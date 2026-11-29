@@ -47,10 +47,10 @@ if errorlevel 1 (
 
 if not exist ".env" (
     if exist ".env.example" copy ".env.example" ".env" >nul
-    echo Add your API keys to .env before using Hinglish or Mistral features.
+    echo Add your Sarvam API key to .env before analyzing meetings.
 )
 
 echo Starting AI Video Assistant...
-"%VENV_DIR%\Scripts\python.exe" -m streamlit run app.py
+"%VENV_DIR%\Scripts\python.exe" -m streamlit run streamlit_app.py
 
 pause

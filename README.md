@@ -3,7 +3,7 @@
 ## Deploy on Vercel
 
 Import this repository into Vercel with the **Other** framework preset. Vercel
-uses `asgi_app:app` as the Python entrypoint and Python 3.12.
+uses `app:app` as the Python entrypoint and Python 3.12.
 
 Add `SARVAM_API_KEY` in the Vercel project's Environment Variables before
 deploying. Keep the key out of Git and do not copy it into this repository.
