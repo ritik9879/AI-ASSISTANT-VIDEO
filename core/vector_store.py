@@ -1,3 +1,5 @@
+import os
+import tempfile
 from uuid import uuid4
 from langchain_chroma import Chroma 
 from langchain_community.embeddings import HuggingFaceEmbeddings
@@ -6,10 +8,16 @@ from langchain_core.documents import Document
 
 COLLECTION_NAME = "meeting_transcript"
 EMBEDDING_MODEL  = "all-MiniLM-L6-v2"
+HF_CACHE_DIR = os.getenv(
+    "HF_HOME",
+    os.path.join(tempfile.gettempdir(), "ai-video-assistant", "huggingface"),
+)
+os.environ.setdefault("HF_HOME", HF_CACHE_DIR)
 
 def get_embeddings():
     return HuggingFaceEmbeddings(
         model_name = EMBEDDING_MODEL,
+        cache_folder = HF_CACHE_DIR,
         model_kwargs = {"device" : 'cpu'}
     )
 

@@ -1,6 +1,7 @@
 import whisper
 import os
 import requests
+import tempfile
 from pydub import AudioSegment
 from dotenv import load_dotenv
 
@@ -12,6 +13,10 @@ SARVAM_PIECE_SECONDS = 25
 
 
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
+WHISPER_CACHE_DIR = os.getenv(
+    "WHISPER_CACHE_DIR",
+    os.path.join(tempfile.gettempdir(), "ai-video-assistant", "whisper"),
+)
 
 
 SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text"
@@ -32,7 +37,8 @@ def load_model():
 
     if _model is None: 
         print(f"Loading Whisper model: {WHISPER_MODEL} ...")
-        _model = whisper.load_model(WHISPER_MODEL) 
+        os.makedirs(WHISPER_CACHE_DIR, exist_ok=True)
+        _model = whisper.load_model(WHISPER_MODEL, download_root=WHISPER_CACHE_DIR)
         print("Whisper model loaded.")
     return _model 
 

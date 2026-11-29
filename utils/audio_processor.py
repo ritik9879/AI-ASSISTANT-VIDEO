@@ -2,10 +2,17 @@ import os
 import shutil
 import tempfile
 import yt_dlp
+import imageio_ffmpeg
 from pydub import AudioSegment
 from pathlib import Path
 
-DOWNLOAD_DIR = str(Path(__file__).resolve().parents[1] / "downloades")
+FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
+AudioSegment.converter = FFMPEG_EXE
+
+DOWNLOAD_DIR = os.environ.get(
+    "AI_VIDEO_DOWNLOAD_DIR",
+    str(Path(tempfile.gettempdir()) / "ai-video-assistant" / "downloades"),
+)
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
 
@@ -34,6 +41,7 @@ def download_youtube_audio(url: str) -> str:
         "noplaylist": True,
         "quiet": False,
         "no_warnings": False,
+        "ffmpeg_location": FFMPEG_EXE,
         "extractor_args": {
             "youtube": {
                 "player_client": ["android", "web"]
