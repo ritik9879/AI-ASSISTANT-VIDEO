@@ -1,25 +1,23 @@
 import os
 import tempfile
+from pathlib import Path
 from uuid import uuid4
 from langchain_chroma import Chroma 
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
 COLLECTION_NAME = "meeting_transcript"
-EMBEDDING_MODEL  = "all-MiniLM-L6-v2"
-HF_CACHE_DIR = os.getenv(
-    "HF_HOME",
-    os.path.join(tempfile.gettempdir(), "ai-video-assistant", "huggingface"),
-)
-os.environ.setdefault("HF_HOME", HF_CACHE_DIR)
-
-def get_embeddings():
-    return HuggingFaceEmbeddings(
-        model_name = EMBEDDING_MODEL,
-        cache_folder = HF_CACHE_DIR,
-        model_kwargs = {"device" : 'cpu'}
+ONNXMiniLM_L6_V2.DOWNLOAD_PATH = (
+    Path(
+        os.getenv(
+            "CHROMA_CACHE_DIR",
+            os.path.join(tempfile.gettempdir(), "ai-video-assistant", "chroma"),
+        )
     )
+    / "onnx_models"
+    / "all-MiniLM-L6-v2"
+)
 
 def build_vector_store(transcript : str)->Chroma:
     print("Building vector Store")
@@ -35,10 +33,8 @@ def build_vector_store(transcript : str)->Chroma:
         for i,chunk in enumerate(chunks)
     ]
 
-    embeddings = get_embeddings()
     vector_store = Chroma.from_documents(
         documents= docs,
-        embedding=embeddings,
         collection_name=f"{COLLECTION_NAME}_{uuid4().hex}",
     )
 
@@ -47,10 +43,8 @@ def build_vector_store(transcript : str)->Chroma:
 
 
 def load_vector_store() ->Chroma:
-    embeddings = get_embeddings()
     vector_store = Chroma(
         collection_name=COLLECTION_NAME,
-        embedding_function= embeddings,
         persist_directory="vector_db"
     )
 
