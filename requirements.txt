@@ -1,3 +1,7 @@
+# Prefer CPU-only PyTorch wheels for smaller serverless bundles.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+
 # ===============================
 # AI Meeting Assistant
 # Python 3.12+ | macOS Apple Silicon (M1/M2/M3)
@@ -12,7 +16,6 @@ imageio-ffmpeg>=0.6.0
 # ---------- Speech-to-Text ----------
 openai-whisper>=20250625
 torch>=2.7.1
-torchaudio>=2.7.1
 
 # ---------- Translation ----------
 deep-translator>=1.11.4
