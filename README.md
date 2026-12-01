@@ -14,13 +14,13 @@ Add `SARVAM_API_KEY` in the Vercel project's Environment Variables before
 deploying. Keep the key out of Git. For local use, run `run_app.bat`; it installs
 the full Streamlit dependencies from `requirements.txt`.
 
-About
+##About
 
 AI Video Assistant is a FastAPI and Streamlit application that transforms YouTube videos, meeting recordings, and pasted transcripts into structured insights using Sarvam AI.
 
 It can retrieve authorized YouTube captions through the official YouTube Data API, accept manually pasted transcripts, summarize conversations, identify decisions and action items, preserve timestamps, extract open questions, and support transcript-grounded Q&A. The project includes a responsive web interface, a local Windows Streamlit interface, and API endpoints for transcript retrieval and analysis.
 
-Features
+##Features
 
 • Authorized YouTube caption retrieval using Google OAuth
 • Manual transcript paste fallback
@@ -37,6 +37,6 @@ Features
 • FastAPI deployment support for Vercel
 • Streamlit support for local Windows usage
 
-Technologies
+##Technologies
 
 FastAPI, Pydantic, Streamlit, Sarvam AI, Google YouTube Data API, LangChain, Python, Pydub, FFmpeg, and Vercel.
